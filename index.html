@@ -380,12 +380,12 @@ footer { color: var(--text-muted); font-size: 0.75rem; line-height: 1.5; border-
     </div>
     <div id="view-spenders" hidden>
       <h2 id="spender-heading">Outside spenders</h2>
-      <p class="desc">Every committee reporting independent expenditures in races for the selected chamber, Sept. 1&ndash;Nov. 3, 2026, ranked by total. Use the Senate/House toggle above to switch chambers. Bar color shows which side the money helps. Open a spender to see its races; click a race to jump to its detail.</p>
+      <p class="desc">Every committee reporting independent expenditures in races for the selected chamber in the 2026 general election (reported through Dec. 15), ranked by total. Use the Senate/House toggle above to switch chambers. Bar color shows which side the money helps. Open a spender to see its races; click a race to jump to its detail.</p>
       <div class="spender-list" id="spender-list"><div class="state-msg">Loading&hellip;</div></div>
     </div>
     <div id="view-races">
     <h2 id="top-spending-heading">Top-spending races</h2>
-    <p class="desc">Legislative races ranked by total independent-expenditure spending, Sept. 1&ndash;Nov. 3, 2026. <span style="color:var(--dem);font-weight:600">Blue</span> = spending that helps the Democratic candidate &middot; <span style="color:var(--gop);font-weight:600">red</span> = helps the Republican candidate. The letter after each district is the party that won it. Click a race to jump to its detail.</p>
+    <p class="desc">Legislative races ranked by total independent-expenditure spending in the 2026 general election, as reported through Dec. 15. <span style="color:var(--dem);font-weight:600">Blue</span> = spending that helps the Democratic candidate &middot; <span style="color:var(--gop);font-weight:600">red</span> = helps the Republican candidate. The letter after each district is the party that won it. Click a race to jump to its detail.</p>
     <div class="top-spending-list" id="top-spending-list"><div class="state-msg">Loading&hellip;</div></div>
     </div>
   </section>
@@ -398,7 +398,7 @@ footer { color: var(--text-muted); font-size: 0.75rem; line-height: 1.5; border-
 
   <section>
     <h2>All districts</h2>
-    <p class="desc">Ranked by total outside (independent-expenditure) spending, Sept. 1&ndash;Nov. 3, 2026; districts with none follow in number order. The letter is the party that won the seat; the colored square matches the map's registration shading. Hover for the result.</p>
+    <p class="desc">Ranked by total outside (independent-expenditure) spending in the 2026 general election, as reported through Dec. 15; districts with none follow in number order. The letter is the party that won the seat; the colored square matches the map's registration shading. Hover for the result.</p>
     <div class="district-list" id="district-list"><div class="state-msg">Loading&hellip;</div></div>
   </section>
 
@@ -431,7 +431,7 @@ footer { color: var(--text-muted); font-size: 0.75rem; line-height: 1.5; border-
   </section>
 
   <footer>
-    District boundaries: Maine Office of the Secretary of State / Maine GeoLibrary, 2021 redistricting (simplified for display). Registration: active voter enrollment by district, March 7, 2026. Election results: 2026 results are unofficial, from Decision Desk HQ returns as tallied and called by the Bangor Daily News (some races were called before every town reported; vote counts may change with the official canvass); 2022 and 2024 general elections aggregated from town-level returns. Candidate fundraising and spending: totals reported to the Maine Ethics Commission as of Nov. 6, 2026. IE spending: independent expenditures reported to the Maine Ethics Commission, Sept. 1&ndash;Nov. 3, 2026; amended filings replace the originals they supersede. Incumbent labels are inferred by matching each 2026 candidate to the 2024 election winner in that district. This is a static export, not a live feed; check back for periodic updates.
+    District boundaries: Maine Office of the Secretary of State / Maine GeoLibrary, 2021 redistricting (simplified for display). Registration: active voter enrollment by district, March 7, 2026. Election results: 2026 results are unofficial, from Decision Desk HQ returns as tallied and called by the Bangor Daily News (some races were called before every town reported; vote counts may change with the official canvass); 2022 and 2024 general elections aggregated from town-level returns. Candidate fundraising and spending: totals reported to the Maine Ethics Commission through the 42-day post-general reports due Dec. 15, 2026; amounts raised are net of unspent Clean Election funds returned to the state. IE spending: general-election independent expenditures made Sept. 1, 2026, or later, as reported to the Maine Ethics Commission through Dec. 15, 2026; amended filings replace the originals they supersede. Incumbent labels are inferred by matching each 2026 candidate to the 2024 election winner in that district. This is a static export, not a live feed; check back for periodic updates.
   </footer>
 </div>
 </div>
@@ -534,7 +534,7 @@ function renderHero() {
     <div class="money-tile"><div class="money-label">Candidates spent</div><div class="money-val">${fmtMoney(candSpent)}</div>
       <div class="money-sub">${nCand} candidates &middot; raised ${MONEY_SHORT(candRaised)}<br>House ${MONEY_SHORT(cs.SR)} &middot; Senate ${MONEY_SHORT(cs.SS)}</div></div>
     <div class="money-tile"><div class="money-label">Outside groups spent</div><div class="money-val">${fmtMoney(ieTot)}</div>
-      <div class="money-sub">Independent expenditures, Sept. 1&ndash;Nov. 3<br>House ${MONEY_SHORT(ie.SR)} &middot; Senate ${MONEY_SHORT(ie.SS)}</div></div>
+      <div class="money-sub">Independent expenditures, reported through Dec. 15<br>House ${MONEY_SHORT(ie.SR)} &middot; Senate ${MONEY_SHORT(ie.SS)}</div></div>
     <div class="money-tile"><div class="money-label">Total spending</div><div class="money-val">${fmtMoney(candSpent + ieTot)}</div>
       <div class="money-sub">Candidates plus outside groups<br>House ${MONEY_SHORT(cs.SR + ie.SR)} &middot; Senate ${MONEY_SHORT(cs.SS + ie.SS)}</div></div>`;
 }
@@ -1127,7 +1127,7 @@ async function init() {
     console.error(err);
   }
 
-  renderUpdateTag('2026-11-06T13:54:33Z');
+  renderUpdateTag('2026-12-18T13:35:00Z');
   buildCandidateIndex();
   setMapMode(mapMode);
   renderDistrictList();
